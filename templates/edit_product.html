@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Edit Product{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Edit Product</h2>
+
+<form method="POST" enctype="multipart/form-data" class="mx-auto" style="max-width: 500px;">
+    {{ form.hidden_tag() }}
+    
+    <div class="mb-3">
+        {{ form.name.label }} 
+        {{ form.name(class="form-control") }}
+    </div>
+    
+    <div class="mb-3">
+        {{ form.price.label }} 
+        {{ form.price(class="form-control") }}
+    </div>
+    
+    <div class="mb-3">
+        {{ form.stock.label }} 
+        {{ form.stock(class="form-control") }}
+    </div>
+    
+    <div class="mb-3">
+        {{ form.image.label }}
+        {{ form.image(class="form-control") }}
+    </div>
+    
+    <div class="text-center">
+        {{ form.submit(class="btn btn-primary") }}
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}

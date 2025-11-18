@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-5">My Orders</h2>
+
+{% if orders %}
+<div class="orders-container">
+    {% for order in orders %}
+    <div class="order-card shadow-sm">
+        <div class="order-image">
+            {% if order.product.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' + order.product.image_filename) }}" alt="{{ order.product.name }}">
+            {% else %}
+            <img src="{{ url_for('static', filename='uploads/placeholder.png') }}" alt="No Image">
+            {% endif %}
+        </div>
+
+        <div class="order-details">
+            <h5>Order ID: {{ order.id }}</h5>
+            <h6>{{ order.product.name }}</h6>
+            <p>Quantity: {{ order.quantity }}</p>
+            <p>Price: ₱{{ order.product.price }}</p>
+            <p class="total">Total: ₱{{ order.product.price * order.quantity }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-center mt-4">You have not placed any orders yet. <a href="{{ url_for('user_dashboard') }}">Shop now</a>.</p>
+{% endif %}
+{% endblock %}
